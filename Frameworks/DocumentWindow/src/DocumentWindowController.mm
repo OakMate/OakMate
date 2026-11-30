@@ -1599,6 +1599,16 @@ static NSArray* const kObservedKeyPaths = @[ @"arrayController.arrangedObjects.p
 	}
 }
 
+- (IBAction)copyDocumentPath:(id)sender
+{
+	NSIndexSet* indexSet = [self tryObtainIndexSetFrom:sender];
+	if(NSString* path = indexSet.count == 1 ? _documents[indexSet.firstIndex].path : nil)
+	{
+		[NSPasteboard.generalPasteboard clearContents];
+		[NSPasteboard.generalPasteboard setString:path forType:NSPasteboardTypeString];
+	}
+}
+
 - (IBAction)toggleSticky:(id)sender
 {
 	if(NSIndexSet* indexSet = [self tryObtainIndexSetFrom:sender])
@@ -1645,6 +1655,8 @@ static NSArray* const kObservedKeyPaths = @[ @"arrayController.arrangedObjects.p
 		{ @"Close Other Tabs",         @selector(takeTabsToCloseFrom:),                                                                  .representedObject = otherTabs     },
 		{ @"Close Tabs to the Right",  @selector(takeTabsToCloseFrom:),                                                                  .representedObject = rightSideTabs },
 		{ @"Close Tabs to the Left",   @selector(takeTabsToCloseFrom:),    .modifierFlags = NSEventModifierFlagOption, .alternate = YES, .representedObject = leftSideTabs  },
+		{ /* -------- */ },
+		{ @"Copy Path",                @selector(copyDocumentPath:),       .representedObject = clickedTab    },
 		{ /* -------- */ },
 		{ @"Sticky",                   @selector(toggleSticky:),           .representedObject = clickedTab    },
 	};
@@ -2261,12 +2273,14 @@ static NSArray* const kObservedKeyPaths = @[ @"arrayController.arrangedObjects.p
 	else if([menuItem action] == @selector(performBundleItemWithUUIDStringFrom:))
 		active = [_textView validateMenuItem:menuItem];
 
-	SEL tabBarActions[] = { @selector(performCloseTab:), @selector(takeNewTabIndexFrom::), @selector(takeTabsToCloseFrom:), @selector(takeTabsToTearOffFrom:), @selector(toggleSticky:) };
+	SEL tabBarActions[] = { @selector(performCloseTab:), @selector(takeNewTabIndexFrom::), @selector(takeTabsToCloseFrom:), @selector(takeTabsToTearOffFrom:), @selector(copyDocumentPath:), @selector(toggleSticky:) };
 	if(oak::contains(std::begin(tabBarActions), std::end(tabBarActions), [menuItem action]))
 	{
 		if(NSIndexSet* indexSet = [self tryObtainIndexSetFrom:menuItem])
 		{
 			active = [indexSet count] != 0;
+			if(active && [menuItem action] == @selector(copyDocumentPath:))
+				active = _documents[indexSet.firstIndex].path != nil;
 			if(active && [menuItem action] == @selector(toggleSticky:))
 				[menuItem setState:[self isDocumentSticky:_documents[indexSet.firstIndex]] ? NSControlStateValueOn : NSControlStateValueOff];
 		}

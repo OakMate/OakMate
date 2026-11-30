@@ -511,7 +511,7 @@ static NSMutableIndexSet* MutableLongestCommonSubsequence (NSArray* lhs, NSArray
 		{ /* -------- */ .ref = &insertBundleItemsMenuItem },
 		{ /* -------- */ },
 		{ @"Copy",                    @selector(copy:)                                                                            },
-		{ @"Copy as Pathname",        @selector(copyAsPathname:),      @"",  NSEventModifierFlagOption, .tag = kRequiresSelectionTag, .alternate = YES },
+		{ @"Copy Path",               @selector(copyAsPathname:),     .tag = kRequiresSelectionTag                                },
 		{ @"Paste",                   @selector(paste:),                      },
 		{ @"Move Items Here",         @selector(pasteNext:),                  },
 		{ @"Create Link to Items",    @selector(createLinkToPasteboardItems:) },
@@ -1050,13 +1050,10 @@ static NSMutableIndexSet* MutableLongestCommonSubsequence (NSArray* lhs, NSArray
 	menuItem.hidden = hideAndDisable && menuItem.target == self;
 	if(res = res && !hideAndDisable)
 	{
-		NSString* copyAsPathnameTitle = previewableItems.count > 1 ? @"Copy%@ as Pathnames" : @"Copy%@ as Pathname";
-
 		struct { NSString* format; SEL action; } const menuTitles[] =
 		{
 			{ @"Cut%@",                   @selector(cut:)                                },
 			{ @"Copy%@",                  @selector(copy:)                               },
-			{ copyAsPathnameTitle,        @selector(copyAsPathname:)                     },
 			{ @"Show%@ in Finder",        @selector(showSelectedEntriesInFinder:)        },
 			{ @"Add%@ to Favorites",      @selector(addSelectedEntriesToFavorites:)      },
 			{ @"Remove%@ From Favorites", @selector(removeSelectedEntriesFromFavorites:) },
@@ -1076,6 +1073,9 @@ static NSMutableIndexSet* MutableLongestCommonSubsequence (NSArray* lhs, NSArray
 				[menuItem updateTitle:[NSString stringWithFormat:info.format, items]];
 			}
 		}
+
+		if(menuItem.target == self && menuItem.action == @selector(copyAsPathname:))
+			[menuItem updateTitle:previewableItems.count > 1 ? [NSString stringWithFormat:@"Copy %ld Paths", previewableItems.count] : @"Copy Path"];
 
 		NSString* folderNameForNewItems;
 		if([self.directoryURLForNewItems getResourceValue:&folderNameForNewItems forKey:NSURLLocalizedNameKey error:nil])

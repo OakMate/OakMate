@@ -2,6 +2,10 @@ Title: Release Notes
 
 # Changes
 
+## Unreleased (v2.1.10)
+
+* Copy the full path of a file with _Copy Path_ in a tab’s context menu, in the file browser’s context menu (⌥⌘C), or in the File menu for the current document.
+
 ## 2026-11-30 (v2.1.9)
 
 * YAML files (`.yaml`, `.yml`) are highlighted, folded, and listed in the symbol list by the new YAML bundle. Its commands run with `ruby20`, and _Convert to Ruby_ works with ruby 2.6 or later.

@@ -127,6 +127,7 @@ BOOL HasDocumentWindow (NSArray* windows)
 				{ @"Close Tabs to the Left",  @selector(performCloseTabsToTheLeft:),      .modifierFlags = NSEventModifierFlagCommand|NSEventModifierFlagOption, .alternate = YES },
 				{ /* -------- */ },
 				{ @"Sticky",                  @selector(toggleSticky:)                     },
+				{ @"Copy Path",               @selector(copyDocumentPath:)                 },
 				{ /* -------- */ },
 				{ @"Save",                    @selector(saveDocument:),             @"s"   },
 				{ @"Save As…",                @selector(saveDocumentAs:),           @"S"   },

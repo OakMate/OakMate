@@ -40,6 +40,7 @@
 - (IBAction)selectNextTab:(id)sender;
 - (IBAction)selectPreviousTab:(id)sender;
 - (IBAction)takeSelectedTabIndexFrom:(id)sender;
+- (IBAction)copyDocumentPath:(id)sender;
 - (IBAction)toggleSticky:(id)sender;
 
 - (NSPoint)positionForWindowUnderCaret;
