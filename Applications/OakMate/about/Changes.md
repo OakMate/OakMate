@@ -2,7 +2,7 @@ Title: Release Notes
 
 # Changes
 
-## Unreleased (v2.1.10)
+## 2026-12-12 (v2.1.10)
 
 * Copy the full path of a file with _Copy Path_ in a tab’s context menu, in the file browser’s context menu (⌥⌘C), or in the File menu for the current document.
 
